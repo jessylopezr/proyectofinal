@@ -1,0 +1,130 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Práctica 01</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script src="./fonts/Via Appia.js"></script>
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+    import {TextGeometry} from "./js/TextGeometry.js";
+    import {FontLoader} from "./js/FontLoader.js";
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x70707C);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 50);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+
+
+// Espacio para colocar los objetos
+//Luces
+    const luz = new THREE.AmbientLight(0xFFFFFF, 1);
+    luz.position.set(0, 0, 30);
+    scene.add(luz);
+    
+//lapida
+    var textura = new THREE.TextureLoader().load('/assets/lapida.jpg');
+    var lapida = new THREE.BoxGeometry(10,15,1);
+    var material = new THREE.MeshBasicMaterial({map: textura});
+    var lapidaMalla = new THREE.Mesh(lapida, material);
+    lapidaMalla.position.set(0,7,0);
+    scene.add(lapidaMalla);
+
+    var textura2 = new THREE.TextureLoader().load('/assets/piedra.jpg');
+    var lapida2 = new THREE.CylinderGeometry(1.5,1.5,10,32);
+    var material2 = new THREE.MeshBasicMaterial({map: textura2, side: THREE.DoubleSide});
+    var lapida02 = new THREE.Mesh(lapida2, material2);
+    lapida02.position.set(0,0,0);
+    lapida02.rotation.set(1.57,0,4.7);
+    scene.add(lapida02);
+
+    var piso = new THREE.BoxGeometry(9.2,20,2);
+    var textura3 = new THREE.TextureLoader().load('/assets/piedra.jpg');
+    var material3 = new THREE.MeshBasicMaterial({map: textura3, side: THREE.DoubleSide});
+    var pisoMalla = new THREE.Mesh(piso, material3);
+    pisoMalla.rotation.set(1.57,0,0);
+    pisoMalla.position.set(0,-1,8);
+    scene.add(pisoMalla);
+
+///texto
+/*
+var loader = new FontLoader();
+
+var font = FontLoader.load(fontJSON);
+var geometry1 = new TextGeometry("RIP",{
+    font: font,
+    size: 12,
+    height: 2,
+});
+geometry1.center();
+
+var material1 = new THREE.MeshBasicMaterial({
+    color: 0xA28CB8,
+    emissive: 0xA2B88C,
+    shading: THREE.FlatShading,
+});
+var texto1 = new THREE.Mesh(geometry1,material1);
+texto1.position.set(0,35,20);
+texto1.castShadow = true; 
+ scene.add(texto1); 
+
+*/
+
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>

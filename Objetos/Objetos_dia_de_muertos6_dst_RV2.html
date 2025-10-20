@@ -1,0 +1,151 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Lapida</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+
+    import {RoundedBoxGeometry} from "./js/RoundedBoxGEometry.js"
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x65FA57);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 5, 10);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    var gridHelper = new THREE.GridHelper(50,50);
+    scene.add(gridHelper);
+
+    var helper = new THREE.PolarGridHelper(10,16,10,64);
+    //scene.add(helper);
+
+    var axesHelper = new THREE.AxesHelper(500);
+    scene.add(axesHelper);
+// Espacio para colocar los objetos
+
+    var geometry1 = new THREE.BoxGeometry(8,1,4,2,12,20);
+      var material1 = new THREE.MeshBasicMaterial({
+        color:0x857261,side:THREE.DoubleSide//,wireframe: true
+      })
+      var mesh1 = new THREE.Mesh(geometry1,material1);
+      scene.add(mesh1);
+
+      mesh1.position.set(0,0,0);
+
+      var geometry2 = new THREE.BoxGeometry(6,1,4,2,12,20);
+      var material2 = new THREE.MeshBasicMaterial({
+        color:0x7D7269,side:THREE.DoubleSide//,wireframe: true
+      })
+      var mesh2 = new THREE.Mesh(geometry2,material2);
+      scene.add(mesh2);
+
+      mesh2.position.set(0,1,0);
+/////////
+var geometry3 = new RoundedBoxGeometry(5.5,6,2,3,4);
+var material3=new THREE.MeshBasicMaterial({color: 0xD4CECB, side: THREE.DoubleSide});
+var mesh3 = new THREE.Mesh (geometry3,material3);
+mesh3.position.set(0,3.5,0);
+scene.add(mesh3);
+
+ var geometry4 = new THREE.BoxGeometry(6,1,6,2,12,20);
+      var material4 = new THREE.MeshBasicMaterial({
+        color:0x7D7269,side:THREE.DoubleSide//,wireframe: true
+      })
+      var mesh4 = new THREE.Mesh(geometry4,material4);
+      scene.add(mesh4);
+
+      mesh4.position.set(0,0,5);
+
+/////cruz
+
+var geometry5 = new THREE.CylinderGeometry(1,1,10,20);
+var material5 = new THREE.MeshBasicMaterial({color:0x453533,side:THREE.DoubleSide});
+var mesh5 =new THREE.Mesh(geometry5,material5);
+scene.add(mesh5);
+mesh5.position.set(0,7.9,0);
+
+mesh5.scale.set(0.33, 0.33, 0.33);
+
+var geometry6 = new THREE.CylinderGeometry(1,1,8,20);
+var material6 = new THREE.MeshBasicMaterial({color:0x453533,side:THREE.DoubleSide});
+var mesh6 =new THREE.Mesh(geometry6,material6);
+scene.add(mesh6);
+mesh6.position.set(0,8.5,0);
+mesh6.rotation.set(0,0,1.57)
+
+mesh6.scale.set(0.33, 0.33, 0.33);
+
+
+var geometry7 = new THREE.TorusGeometry(1.5,.2,10,20);
+var material7 = new THREE.MeshBasicMaterial({color:0xB09E9E,side:THREE.DoubleSide});
+var mesh7 =new THREE.Mesh(geometry7,material7);
+scene.add(mesh7);
+mesh7.position.set(0,8.5,0);
+mesh7.rotation.set(2,1,0)
+
+mesh7.scale.set(0.33, 0.33, 0.33);
+
+var geometry8 = new THREE.TorusGeometry(1.5,.2,10,20);
+var material8 = new THREE.MeshBasicMaterial({color:0xB09E9E,side:THREE.DoubleSide});
+var mesh8 =new THREE.Mesh(geometry8,material8);
+scene.add(mesh8);
+mesh8.position.set(0,8.5,0);
+mesh8.rotation.set(-2,1,0)
+
+mesh8.scale.set(0.33, 0.33, 0.33);
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>

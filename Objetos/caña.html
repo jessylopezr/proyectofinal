@@ -1,0 +1,152 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Práctica 01</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x70707C);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 50);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+
+
+// Espacio para colocar los objetos
+//Luces
+    const luz = new THREE.AmbientLight(0xFFFFFF, 1);
+    luz.position.set(0, 0, 30);
+    scene.add(luz);
+    
+//cañas
+    var cilindro = new THREE.CylinderGeometry(2,2,15,32);
+    var material01 = new THREE.MeshBasicMaterial({color:0x8BBF3B
+, side: THREE.DoubleSide});
+    var mesh2 = new THREE.Mesh(cilindro,material01);
+    scene.add(mesh2);
+    mesh2.position.y=4;
+    mesh2.castShadow = true;
+    
+
+var geometria06 = new THREE.TorusGeometry(2,.5,18,25);
+var material02 = new THREE.MeshBasicMaterial({color:0x405C05
+, side: THREE.DoubleSide});
+var mesh01 = new THREE.Mesh(geometria06,material02);
+scene.add(mesh01);
+mesh01.rotation.set(8,0,0);
+mesh01.position.set(0,7.5,0);
+mesh01.castShadow = true;
+
+var mesh02 = new THREE.Mesh(geometria06,material02);
+scene.add(mesh02);
+mesh02.rotation.set(8,0,0);
+mesh02.position.set(0,1,0);
+mesh02.castShadow = true;
+
+//grupo de cañas
+var grupo = new THREE.Group();
+grupo.add(mesh01,mesh2,mesh02);
+scene.add(grupo);
+grupo.position.set(5,5,-3);
+grupo.rotation.set(1.6,0,0);
+grupo.castShadow = true;
+
+var caña2 = grupo.clone();
+scene.add(caña2);
+caña2.position.set(-5,5,-3);
+
+var caña3 = grupo.clone();
+scene.add(caña3);
+caña3.position.set(2,8.7,-3);
+
+var caña4 = grupo.clone();
+scene.add(caña4);
+caña4.position.set(-2,8.7,-3);
+
+var caña5 = grupo.clone();
+scene.add(caña5);
+caña5.position.set(0,11.5,-3);
+
+var caña6 = grupo.clone();
+scene.add(caña6);
+caña6.position.set(0,5,-3);
+
+
+
+
+
+//canastita
+var cilindro = new THREE.CylinderGeometry(12, 6, 4, 32);
+var textura2=new THREE.TextureLoader().load("assets/tejido.jpg");
+var material2=new THREE.MeshLambertMaterial({map:textura2});
+var mesh3 = new THREE.Mesh(cilindro,material2);
+scene.add(mesh3);
+mesh3.position.set(0,0,0);
+mesh3.castShadow = true;
+
+var cilindro2 = new THREE.CylinderGeometry(12, 12, 2, 32,1,1,true);
+var material3=new THREE.MeshLambertMaterial({map:textura2});
+var mesh4 = new THREE.Mesh(cilindro2,material3);
+scene.add(mesh4);
+mesh4.position.set(0,2,0);
+mesh4.castShadow = true;
+
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>
